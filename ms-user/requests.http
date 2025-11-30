@@ -1,0 +1,86 @@
+
+### Get all users
+
+GET /api/v1/users HTTP/1.1
+Host: localhost:8080
+Accept: application/json
+
+### Create a new User
+
+POST /api/v1/users HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+    "email": "batata@potato.com",
+    "password": "1234RT56",
+    "handle": "papas",
+    "name": "Kartofel",
+    "roles": [
+        "ROLE_USER"
+    ],
+    "company": "potato inc"
+}
+
+### Post an invalid user
+
+POST /api/v1/users HTTP/1.1
+Host: localhost:8080
+Content-Type: application/json
+
+{
+    "password": "1234RT56",
+    "handle": "papas",
+    "name": "Kartofel",
+    "roles": [
+        "ROLE_USER"
+    ],
+    "company": "potato inc"
+}
+
+### 4. Criar um novo Ticket
+
+POST http://localhost:8080/api/v1/tickets
+Content-Type: application/json
+
+{
+    "creatorEmail": "batata@potato.com",
+    "recipientEmail": "batata@potato.com",
+    "observerEmails": [],
+    "subject": "Computador",
+    "action": "Instalar AutoCAD",
+    "details": "Nao sei qual versao...",
+    "location": "LAB 7"
+}
+
+### 5. Consultar todos os Tickets
+GET http://localhost:8080/api/v1/tickets
+
+### 6. Atualizar Status para ANDAMENTO
+
+PUT http://localhost:8080/api/v1/tickets/1/status
+Content-Type: application/json
+
+{
+    "newStatus": "ANDAMENTO",
+    "responsibleEmail": "batata@potato.com"
+}
+
+### 7. Consultar o Ticket específico
+GET http://localhost:8080/api/v1/tickets/1
+
+### Criar Usuário (Deve gerar tickets automaticamente)
+POST http://localhost:8080/api/v1/users
+Content-Type: application/json
+
+{
+    "name": "Teste Final",
+    "handle": "usuario_final",
+    "email": "final@teste.com",
+    "password": "12345678a",
+    "roles": ["ROLE_USER"],
+    "company": "Empresa Teste"
+}
+
+### Listar Tickets criados no ms-ticket
+GET http://localhost:8081/api/v1/tickets
